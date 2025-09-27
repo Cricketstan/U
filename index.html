@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+
+  <!-- JW Player Library -->
+  <script src="https://cdn.jwplayer.com/libraries/IDzF9Zmk.js"></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .player-wrap {
+      width: 100%;
+      max-width: 100%; /* full width */
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+
+    #my-jwplayer {
+      width: 100% !important;
+      height: 300% !important;
+    }
+  </style>
+</head>
+<body>
+
+<div class="player-wrap">
+  <div id="my-jwplayer"></div>
+</div>
+
+<script>
+(function(){
+  const urlParams = "http://rhsbjv7k.tvclub.xyz/iptv/2EZAKDSGZZRHAQ/19146/index.m3u8";
+  const streamUrl = urlParams;
+
+  if(streamUrl){
+    jwplayer("my-jwplayer").setup({
+      file: streamUrl,
+      type: "hls",
+      width: "100%",
+     
+      autostart: true,
+      mute: false,
+      controls: true,
+      stretching: "uniform",
+      skin: { name: "seven" }
+    });
+  } else {
+    document.getElementById("my-jwplayer").innerHTML =
+      "<p style='color:#fff;text-align:center;padding:20px;'>No stream URL provided</p>";
+  }
+})();
+</script>
+
+</body>
+</html>
